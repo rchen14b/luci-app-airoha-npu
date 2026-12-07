@@ -573,16 +573,16 @@ get_frame_engine() {
 	local gdm4_rx=$(($(devmem 0x1fb52648)))
 	local gdm4_rxd=$(($(devmem 0x1fb5264c)))
 
-	# CDM counters (TX_OK, RXCPU_OK, RXHWF_OK, RXCPU_DROP, RXHWF_DROP)
+	# CDM counters (TX_OK, RXCPU_OK, RXHWF_OK + RXHWF_FP_OK, RXCPU_DROP, RXHWF_DROP)
 	local cdm1_tx=$(($(devmem 0x1fb50580)))
 	local cdm1_rxcpu=$(($(devmem 0x1fb50590)))
-	local cdm1_rxhwf=$(($(devmem 0x1fb50594)))
+	local cdm1_rxhwf=$(($(devmem 0x1fb50594) + $(devmem 0x1fb50598)))
 	local cdm1_rxcpud=$(($(devmem 0x1fb505a0)))
 	local cdm1_rxhwfd=$(($(devmem 0x1fb505a4)))
 
 	local cdm2_tx=$(($(devmem 0x1fb51580)))
 	local cdm2_rxcpu=$(($(devmem 0x1fb51590)))
-	local cdm2_rxhwf=$(($(devmem 0x1fb51594)))
+	local cdm2_rxhwf=$(($(devmem 0x1fb51594) + $(devmem 0x1fb51598)))
 	local cdm2_rxcpud=$(($(devmem 0x1fb515a0)))
 	local cdm2_rxhwfd=$(($(devmem 0x1fb515a4)))
 

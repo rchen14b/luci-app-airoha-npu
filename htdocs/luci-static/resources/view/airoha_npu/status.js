@@ -308,7 +308,12 @@ function freqBarLabel(s, pll) {
 }
 
 function renderFreqBar(hw, min, max, pll) {
-	if (!max) return E('span',{},_('N/A'));
+	if (!max) {
+		return E('span', {
+			'id': 'airoha-npu-freq-value',
+			'class': pll > 0 ? 'airoha-npu-freq-value' : ''
+		}, pll > 0 ? (pll + ' MHz (PLL)') : _('N/A'));
+	}
 	var s = freqBarState(hw,min,max,pll);
 
 	// The reading sits above the bar rather than on top of it: a label
@@ -327,8 +332,15 @@ function renderFreqBar(hw, min, max, pll) {
 }
 
 function updateFreqBar(hw, min, max, pll) {
-	var s = freqBarState(hw,min,max,pll);
 	var el = document.getElementById('airoha-npu-freq-value');
+	if (!max) {
+		if (el) {
+			el.textContent = pll > 0 ? (pll + ' MHz (PLL)') : _('N/A');
+			el.className = pll > 0 ? 'airoha-npu-freq-value' : '';
+		}
+		return;
+	}
+	var s = freqBarState(hw,min,max,pll);
 	var fl = document.getElementById('airoha-npu-freq-fill');
 	var ml = document.getElementById('airoha-npu-freq-max');
 	if (el) el.textContent = freqBarLabel(s, pll);
